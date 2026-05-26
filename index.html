@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keturah Fleming - Professional Portfolio Poster</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- GLOBAL RESET & VARIABLES --- */
+        :root {
+            --primary-crimson: #800020;
+            --dark-crimson: #4a0010;
+            --text-dark: #2c2c2c;
+            --text-muted: #555555;
+            --bg-gray: #f4f5f7;
+            --fun-fact-bg: #fff5f6;
+            --border-red: #800020;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #d1d5db;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        /* --- MASTER POSTER CANVAS --- */
+        .poster {
+            width: 850px;
+            background-color: #ffffff;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: visible; 
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- HEADER SECTION --- */
+        .header {
+            background: linear-gradient(135deg, var(--primary-crimson) 0%, var(--dark-crimson) 100%);
+            color: white;
+            padding: 60px 45px 70px 45px; 
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #b38f43;
+            z-index: 10;
+        }
+
+        /* Top-right decorative polka-dots */
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 160px;
+            height: 100%;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.12) 15%, transparent 16%);
+            background-size: 10px 10px;
+            z-index: 1;
+        }
+
+        .header-text {
+            position: relative;
+            z-index: 5;
+            max-width: 500px;
+        }
+
+        .header-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            line-height: 1.1;
+            margin-bottom: 5px;
+        }
+
+        .header-text .divider {
+            height: 2px;
+            background-color: rgba(255, 255, 255, 0.4);
+            width: 250px;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .header-text p {
+            font-size: 1.25rem;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+            opacity: 0.95;
+            line-height: 1.4;
+            color: #fcefe6;
+        }
+
+        /* --- PORTRAIT LAYOUT --- */
+        .profile-container {
+            position: absolute;
+            top: 40px;          
+            right: 45px;
+            z-index: 20;        
+        }
+
+        .profile-oval {
+            width: 240px;       
+            height: 280px;      
+            border-radius: 50% / 45%; 
+            border: 6px solid #ffffff;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            background-color: #e5e7eb;
+        }
+
+        .profile-oval img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 15%; 
+        }
+
+        /* --- CONTENT WRAPPER & COLUMNS --- */
+        .content-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+            background-color: #ffffff;
+            margin-top: 45px; 
+        }
+
+        .column {
+            padding: 35px 40px 45px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+        }
+
+        /* Two-Tone Split Layout (Left Column Gray Background) */
+        .content-container .column:first-child {
+            background-color: var(--bg-gray);
+            border-right: 1px solid #e2e8f0;
+        }
+
+        /* --- CARD SECTIONS --- */
+        .card-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--primary-crimson);
+            margin-bottom: 12px;
+        }
+
+        .icon-wrap {
+            background-color: var(--primary-crimson);
+            color: white;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+
+        .section-body {
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+            text-align: justify;
+        }
+
+        /* THICKENED SEPARATING LINES */
+        .section-divider {
+            border: none;
+            border-bottom: 4px solid var(--border-red); /* Thickened line matching original poster layout */
+            margin-top: 30px;
+            width: 100%;
+            opacity: 0.95;
+        }
+
+        /* --- TIMELINE HOBBIES LAYOUT --- */
+        .hobby-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            position: relative;
+            padding-left: 20px;
+            margin-top: 5px;
+        }
+
+        .hobby-timeline::before {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 5px;
+            bottom: 5px;
+            width: 2px;
+            background-color: var(--primary-crimson);
+            opacity: 0.3;
+        }
+
+        .hobby-item {
+            position: relative;
+        }
+
+        .hobby-item::before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 7px;
+            width: 8px;
+            height: 2px;
+            background-color: var(--primary-crimson);
+        }
+
+        .hobby-title {
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--primary-crimson);
+            margin-bottom: 2px;
+        }
+
+        .hobby-title i {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            margin-right: 4px;
+        }
+
+        .hobby-desc {
+            font-size: 0.84rem;
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        /* --- CAREER GOALS CHECKLIST --- */
+        .goals-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .goals-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.88rem;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        .goals-list li i {
+            color: var(--primary-crimson);
+            font-size: 1rem;
+            margin-top: 2px;
+        }
+
+        /* --- SINGLE LINE TECH BADGES LAYOUT --- */
+        .tech-badges {
+            display: flex;
+            gap: 8px;            
+            flex-wrap: nowrap;   
+            margin-top: 5px;
+            width: 100%;
+        }
+
+        .tech-card {
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 8px 10px;   
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;  
+            font-weight: 600;
+            color: #334155;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            flex: 1;             
+            justify-content: center;
+            white-space: nowrap; 
+        }
+
+        .tech-card .icon-placeholder {
+            font-size: 0.95rem;
+            color: var(--primary-crimson);
+            display: flex;
+            align-items: center;
+        }
+
+        .tech-card .custom-logo-cp {
+            font-weight: bold; 
+            font-size: 0.72rem; 
+            background-color: var(--primary-crimson);
+            color: white;
+            padding: 1px 4px;
+            border-radius: 3px;
+        }
+
+        /* --- FUN FACT METRIC BOX --- */
+        .fun-fact-box {
+            background-color: var(--fun-fact-bg);
+            border: 1px solid #fecdd3;
+            border-radius: 8px;
+            padding: 22px 18px;
+            position: relative;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin-top: 10px;
+        }
+
+        .fun-fact-badge {
+            background-color: var(--primary-crimson);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .fun-fact-text {
+            font-size: 0.84rem;
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        .fun-fact-text strong {
+            font-size: 0.86rem;
+            color: var(--primary-crimson);
+            letter-spacing: 0.5px;
+            display: inline-block;
+            margin-bottom: 2px;
+        }
+
+        .fun-fact-box i.background-bulb {
+            position: absolute;
+            right: 12px;
+            bottom: 8px;
+            font-size: 2.5rem;
+            color: #fca5a5;
+            opacity: 0.25;
+        }
+
+        /* --- NEW: BLACKY THE DOG COMPANION PROFILE CARD --- */
+        .dog-section {
+            margin-top: 15px;
+            background-color: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .dog-photo-frame {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--primary-crimson);
+            overflow: hidden;
+            background-color: #e5e7eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .dog-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .dog-quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            text-align: center;
+            line-height: 1.4;
+            max-width: 280px;
+        }
+
+        /* --- FOOTER QUOTE BAR --- */
+        .footer-quote {
+            background: #111111;
+            color: white;
+            padding: 35px 50px;
+            text-align: center;
+            position: relative;
+        }
+
+        .footer-quote p {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        .footer-quote .author {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-style: normal;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            opacity: 0.6;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .footer-quote .quote-icon {
+            color: var(--primary-crimson);
+            font-size: 2rem;
+            position: absolute;
+            opacity: 0.25;
+        }
+
+        .footer-quote .style-left { top: 25px; left: 35px; }
+        .footer-quote .style-right { bottom: 25px; right: 35px; }
+    </style>
+</head>
+<body>
+
+    <div class="poster">
+        
+        <div class="profile-container">
+            <div class="profile-oval">
+                <img src="profile.jpg" alt="Keturah Fleming Portrait">
+            </div>
+        </div>
+
+        <header class="header">
+            <div class="header-text">
+                <h1>Keturah Fleming</h1>
+                <div class="divider"></div>
+                <p>Public High School Teacher | <br>
+                Aspiring Instructional Designer</p>
+            </div>
+        </header>
+
+        <main class="content-container">
+            
+            <section class="column">
+                
+                <div class="card-section">
+                    <div class="section-heading">
+                        <div class="icon-wrap"><i class="fa-solid fa-user"></i></div>
+                        <h2>About Me</h2>
+                    </div>
+                    <div class="section-body">
+                        I am a public high school educator committed to advancing student learning through reflective practice and continuous professional growth. I actively explore evidence-based instructional strategies, emerging educational technologies, and interdisciplinary approaches to enhance classroom engagement. My professional focus is centred on designing meaningful learning experiences that promote deeper understanding, critical thinking, and long-term retention.
+                    </div>
+                    <hr class="section-divider">
+                </div>
+
+                <div class="card-section">
+                    <div class="section-heading">
+                        <div class="icon-wrap"><i class="fa-solid fa-briefcase"></i></div>
+                        <h2>Current Profession</h2>
+                    </div>
+                    <div class="section-body">
+                        Public High School Teacher dedicated to student-centred instruction and continuous pedagogical improvement.
+                    </div>
+                    <hr class="section-divider">
+                </div>
+
+                <div class="card-section">
+                    <div class="section-heading">
+                        <div class="icon-wrap"><i class="fa-solid fa-users"></i></div>
+                        <h2>Family</h2>
+                    </div>
+                    <div class="section-body">
+                        I am a married mother of four children. My family life is central to my identity, and I value meaningful engagement, shared experiences, and strong relational connections with both family and friends.
+                    </div>
+                    <hr class="section-divider">
+                </div>
+
+                <div class="card-section">
+                    <div class="section-heading">
+                        <div class="icon-wrap"><i class="fa-solid fa-heart"></i></div>
+                        <h2>Hobbies</h2>
+                    </div>
+                    <div class="hobby-timeline">
+                        <div class="hobby-item">
+                            <div class="hobby-title"><i class="fa-solid fa-book-open"></i> Reading:</div>
+                            <div class="hobby-desc">Engaging with academic research, professional journals, and educational literature to strengthen instructional practice.</div>
+                        </div>
+                        <div class="hobby-item">
+                            <div class="hobby-title"><i class="fa-solid fa-laptop"></i> Technology:</div>
+                            <div class="hobby-desc">Exploring emerging digital tools and innovations in education and productivity systems.</div>
+                        </div>
+                        <div class="hobby-item">
+                            <div class="hobby-title"><i class="fa-solid fa-music"></i> Music:</div>
+                            <div class="hobby-desc">Appreciating expressive musical forms including opera, soca, and flamenco as cultural enrichment.</div>
+                        </div>
+                        <div class="hobby-item">
+                            <div class="hobby-title"><i class="fa-solid fa-dumbbell"></i> Fitness & Sustainable Living:</div>
+                            <div class="hobby-desc">Prioritising holistic wellness through physical activity and a plant-based, self-grown food lifestyle.</div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="column">
+                
+                <div class="card-section">
+                    <div class="section-heading">
+                        <div class="icon-wrap"><i class="fa-solid fa-lightbulb"></i></div>
+                        <h2>Why I am Pursuing<br>Instructional Design</h2>
+                    </div>
+                    <div class="section-body">
+                        I am pursuing instructional design to bridge the gap between traditional pedagogy and modern, technology-enhanced learning environments. My goal is to integrate instructional theory, digital innovation, and practical classroom experience to design learning systems that are both effective and equitable. I am particularly motivated by the opportunity to transform complex content into structured, accessible, and engaging learning experiences that support diverse learner needs.
+                    </div>
+                    <hr class="section-divider">
+                </div>
+
+                <div class="card-section">
+                    <div class="section-heading">
+                        <div class="icon-wrap"><i class="fa-solid fa-bullseye"></i></div>
+                        <h2>Career Goals</h2>
+                    </div>
+                    <ul class="goals-list">
+                        <li><i class="fa-solid fa-circle-check"></i> <span>Establish myself as an innovative educator and instructional design practitioner</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i> <span>Integrate experiential learning with emerging educational technologies</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i> <span>Design scalable and learner-centered instructional materials</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i> <span>Improve accessibility, engagement, and equity in educational environments</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i> <span>Apply design thinking to solve real-world learning challenges</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i> <span>Contribute to the development of impactful, research-informed learning systems</span></li>
+                    </ul>
+                    <hr class="section-divider">
+                </div>
+
+                <div class="card-section">
+                    <div class="section-heading">
+                        <div class="icon-wrap"><i class="fa-solid fa-desktop"></i></div>
+                        <h2>Favourite Learning Technology</h2>
+                    </div>
+                    <div class="tech-badges">
+                        <div class="tech-card">
+                            <span class="icon-placeholder"><i class="fa-solid fa-table-cells-large"></i></span>
+                            <span>BookWidgets</span>
+                        </div>
+                        <div class="tech-card">
+                            <span class="icon-placeholder custom-logo-cp">Cp</span>
+                            <span>Adobe Captivate</span>
+                        </div>
+                        <div class="tech-card">
+                            <span class="icon-placeholder"><i class="fa-solid fa-brain"></i></span>
+                            <span>AI Tools</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fun-fact-box">
+                    <div class="fun-fact-badge">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div class="fun-fact-text">
+                        <strong>FUN FACT</strong><br>
+                        I enjoy translating real-world experiences into meaningful learning opportunities that make abstract concepts more relatable and engaging for students.
+                    </div>
+                    <i class="fa-regular fa-lightbulb background-bulb"></i>
+                </div>
+
+                <div class="dog-section">
+                    <div class="dog-photo-frame">
+                        <img src="blacky.jpg" alt="Blacky the Dog">
+                    </div>
+                    <p class="dog-quote">The unconditional warmth of a perfect companion</p>
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer class="footer-quote">
+            <i class="fa-solid fa-quote-left quote-icon style-left"></i>
+            <p>
+                Both minds and fountain pens will work when willed;<br>
+                But minds, like fountain pens, must first be filled.
+            </p>
+            <span class="author">— Arthur Guiterman</span>
+            <i class="fa-solid fa-quote-right quote-icon style-right"></i>
+        </footer>
+
+    </div>
+
+</body>
+</html>
